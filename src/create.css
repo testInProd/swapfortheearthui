@@ -1,141 +1,68 @@
-body {
-    position: relative;
-  }
-  
-  body::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    background-blend-mode: multiply;
-    opacity: 0;
-    z-index: -1
-  }
-  
-  body:hover::before {
-    opacity: 0.5;
-    transition: opacity 0.5s ease-in-out;
-  }
+/* Minimal create page styles
+   - Black background
+   - Centered main area
+   - Clear, single .start-button rule
+   - Keep header/nav styles minimal
+*/
 
-  .start-button {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    background-color: #4CAF50;
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: transform 0.05s ease-in-out;
-    transform-origin: center;
-  }
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #000; /* page background set to black */
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
 
-  .start-button:hover {
-    background-color: darkolivegreen;
-  }
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
 
-  .start-button:active {
-    transform: scale(1.2);
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
-  }
+.start-button {
+  padding: 12px 24px;
+  font-size: 1.25rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #4CAF50; /* restored original green */
+  color: #fff;
+  transition: transform 0.08s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
 
-  main {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    width: 100vh;
-  }
+.start-button:hover {
+  filter: brightness(0.95);
+}
 
-  header {
-    background-color: #15536a;
-    color: #fff;
-    padding: 1em;
-    text-align: center;
-  }
-  
-  nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: space-between;
-  }
-  
-  nav li {
-    flex: 1;
-    flex-basis: 20%;
-  }
-  
-  nav a {
-    color: #fff;
-    text-decoration: none;
-  }
-  
-  nav a:hover {
-    color: blue;
-  }
+.start-button:active {
+  transform: scale(0.98);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
 
-  .popup {
-    max-width: 80%;
-  }
+header {
+  background-color: #15536a;
+  color: #fff;
+  padding: 1rem;
+}
 
-  .form {
-    max-width: 80%;
-  }
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+  display: flex;
+  gap: 1rem;
+  justify-content: center; /* center nav items */
+  align-items: center;
+  flex-wrap: wrap; /* allow wrapping on small screens to avoid squish */
+}
 
-  .card {
-    max-width: 80%;
-    position: relative;
-  }
+nav a { color: #fff; text-decoration: none; }
 
-  #image-container {
-    position: absolute;
-    margin: 10px;
-    width: 100%; /* add this rule */
-    height: 100%; /* add this rule */
-    object-fit: contain; /* add this rule */
-    padding: 20px; 
-    border-radius: 10px;
-  }
+@media (max-width: 600px) {
+  .start-button { width: 100%; max-width: 320px; }
+  nav ul { flex-direction: column; }
+}
 
-  #card-name, #card-description, #card-price {
-    position: absolute;
-    z-index: 1;
-  }
-  
-  #card-name {
-    position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  }
-  
-  #card-description {
-    top: 50px;
-    left: 10px;
-  }
-  
-  #card-price {
-    position: absolute;
-    right: 20%;
-    bottom: 10%;
-    background-color:  rgba(255, 255, 0, 0.5);
-    padding: 5px 10px;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
-    font-size: 18px;
-    font-weight: bold;
-    color: #333;
-    text-align: center;
-  }
 

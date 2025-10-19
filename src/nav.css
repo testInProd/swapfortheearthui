@@ -1,0 +1,54 @@
+/* Shared navigation/header styles for all pages */
+
+/* Global page background and text color to keep pages consistent */
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #000; /* site-wide black background */
+  color: #fff;
+}
+
+header {
+  background-color: #15536a;
+  color: #fff;
+  padding: 1rem;
+}
+
+nav {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  /* On wide screens distribute space, on narrow screens allow wrapping */
+  justify-content: space-between;
+  gap: clamp(1rem, 2vw, 2.5rem); /* responsive gap */
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Make each nav item flexible but prevent extreme squishing */
+nav li {
+  flex: 1 1 auto;
+  min-width: 90px;
+  text-align: center;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+}
+
+nav a.active {
+  background: rgba(255,255,255,0.08);
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  nav ul { gap: 0.75rem; }
+}
